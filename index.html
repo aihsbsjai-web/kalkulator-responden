@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Responden Komprehensif - Desa Rantau Panjang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .step-active {
+            color: #10b981;
+            border-color: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- -->
+    <!-- Header -->
+    <header class="bg-emerald-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-emerald-900 p-2.5 rounded-xl font-extrabold text-xl shadow-inner">
+                    KR
+                </div>
+                <div>
+                    <h1 class="text-lg font-black tracking-tight leading-none sm:text-xl">Kalkulator Responden Sosek</h1>
+                    <p class="text-xs text-emerald-200 mt-1">Diagnosis Kualitatif & Analisis Keseimbangan Hidup • Desa Rantau Panjang</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 bg-emerald-950 px-3 py-1.5 rounded-full border border-emerald-700 text-xs font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Analisis Komprehensif Aktif</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation / Progress Steps -->
+    <div class="bg-white border-b border-slate-200 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center space-x-8 text-sm font-bold">
+                <button onclick="navigasiKeHalaman(1)" id="btnTab1" class="flex items-center space-x-2 pb-2 border-b-2 step-active transition-all">
+                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs">1</span>
+                    <span>Halaman 1: Input Data</span>
+                </button>
+                <div class="h-px w-12 bg-slate-200"></div>
+                <button onclick="navigasiKeHalaman(2)" id="btnTab2" class="flex items-center space-x-2 pb-2 border-b-2 border-transparent text-slate-400 hover:text-slate-600 transition-all">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs">2</span>
+                    <span>Halaman 2: Rincian & Diagnosis</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content wrapper -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- -->
+        <!-- HALAMAN 1: INPUT DATA (FORMULIR UTAMA) -->
+        <div id="halamanInput" class="space-y-6">
+            
+            <!-- IDENTITAS RESPONDEN -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center space-x-2 mb-4 pb-2 border-b border-slate-100">
+                    <div class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900">Lokasi Penelitian</h2>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Lokasi / Wilayah Survei</label>
+                        <input type="text" id="lokasiSurvei" value="Desa Rantau Panjang" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <!-- -->
+            <!-- 1. DATA KEPEMILIKAN LAHAN DAN KOMODITAS -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                    <div class="flex items-center space-x-2">
+                        <div class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2a2.5 2.5 0 002.5-2.5V14a2 2 0 012-2h.055M11 20.055V18a2 2 0 00-2-2h-.5a2.5 2.5 0 01-2.5-2.5v-1.45M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h2 class="font-bold text-slate-900">Sektor Produksi & Komoditas</h2>
+                    </div>
+                    <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full uppercase">Sektor Utama</span>
+                </div>
+
+                <!-- Dropdown Pemilihan Jenis Komoditas / Profesi Produksi -->
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Mata Pencaharian / Komoditas Utama</label>
+                    <select id="jenisKomoditas" onchange="ubahKomoditas()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                        <option value="karet" selected>Karet (Lateks) - Kebun</option>
+                        <option value="padi">Padi (Sawah) - Kebun</option>
+                        <option value="sawit">Kelapa Sawit - Kebun</option>
+                        <option value="jagung">Jagung - Kebun</option>
+                        <option value="kopi">Kopi - Kebun</option>
+                        <option value="sayur">Sayur Hortikultura - Kebun</option>
+                        <option value="ojek_solar">Ojek Solar (Jasa Lapangan)</option>
+                        <option value="buruh">Buruh Harian (Tenaga Jasa)</option>
+                        <option value="manual">Input Lahan Manual</option>
+                    </select>
+                </div>
+
+                <!-- FORM GRID 1: Conditional untuk Kebun / Pertanian Tradisional -->
+                <div id="containerPertanian" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Jumlah Lahan (Petak)</label>
+                        <input type="number" id="jumlahLahan" value="2" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Luas Total Lahan (Ha)</label>
+                        <input type="number" id="luasLahan" step="0.1" value="1.5" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Hasil Bersih/Ha/Thn (Rp)</label>
+                        <input type="number" id="hasilSektorTani" value="12000000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- FORM GRID 2: Conditional untuk Jasa Ojek Solar -->
+                <div id="containerOjekSolar" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Jumlah Trip Ojek Solar / Minggu</label>
+                        <input type="number" id="ojekTrip" value="6" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Tarif / Pendapatan Per Trip (Rp)</label>
+                        <input type="number" id="ojekTarif" value="150000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- FORM GRID 3: Conditional untuk Buruh Harian -->
+                <div id="containerBuruh" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Jumlah Hari Kerja / Bulan</label>
+                        <input type="number" id="buruhHari" value="25" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Upah Kerja Harian (Rp)</label>
+                        <input type="number" id="buruhUpah" value="150000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <div class="mt-3 text-xs text-slate-400 italic" id="infoPreset">
+                    * Standar hasil bersih karet di Desa Rantau Panjang diasumsikan rata-rata Rp 12.000.000 per Hektar dalam satu tahun.
+                </div>
+            </div>
+
+            <!-- -->
+            <!-- 2. PENDAPATAN NON-PERTANIAN -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center space-x-2 mb-4 pb-2 border-b border-slate-100">
+                    <div class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900">Pendapatan Tambahan Non-Utama</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Gaji Bulanan Lain / Dagang Tetap (Rp/Bulan)</label>
+                        <input type="number" id="gajiBulanan" value="1500000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                        <p class="text-[10px] text-slate-400 mt-1">Pendapatan sekunder bulanan kepala keluarga (toko sampingan/pos jaga).</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pendapatan Sampingan / Remitansi (Rp/Tahun)</label>
+                        <input type="number" id="pendapatanLain" value="1000000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                        <p class="text-[10px] text-slate-400 mt-1">Kiriman anak dari kota atau bantuan berskala musiman.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. DEMOGRAFI & PENDIDIKAN ANAK -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                    <div class="flex items-center space-x-2">
+                        <div class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        </div>
+                        <h2 class="font-bold text-slate-900">Demografi & Pendidikan</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Jumlah Anggota Keluarga (Jiwa)</label>
+                        <input type="number" id="jumlahKeluarga" value="4" min="1" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pasangan/Istri Bekerja?</label>
+                        <div class="flex space-x-4 mt-2">
+                            <label class="inline-flex items-center text-sm">
+                                <input type="radio" name="pasanganKerja" value="0" checked onchange="kalkulasiEkonomi()" class="text-emerald-600 focus:ring-emerald-500">
+                                <span class="ml-2 text-slate-600 text-xs">Tidak (Ibu Rumah Tangga)</span>
+                            </label>
+                            <label class="inline-flex items-center text-sm">
+                                <input type="radio" name="pasanganKerja" value="500000" onchange="kalkulasiEkonomi()" class="text-emerald-600 focus:ring-emerald-500">
+                                <span class="ml-2 text-slate-600 text-xs">Ya (+ Rp 500.000/bln)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-4 space-y-3">
+                    <label class="block text-xs font-bold text-slate-500 uppercase">Jumlah Anak Sekolah Berdasarkan Jenjang</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Anak SD (Rp 100k)</label>
+                            <input type="number" id="anakSD" value="1" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Anak SMP (Rp 200k)</label>
+                            <input type="number" id="anakSMP" value="1" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Anak SMA (Rp 400k)</label>
+                            <input type="number" id="anakSMA" value="0" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kuliah (Rp 1.000k)</label>
+                            <input type="number" id="anakKuliah" value="0" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -->
+            <!-- 4. GAYA HIDUP, INTERNET, UTILITAS & NON-MAKAN -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
+                    <div class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h2 class="font-bold text-slate-900">Pengeluaran Makanan, Utilitas, & Gaya Hidup</h2>
+                </div>
+
+                <!-- Pangan & Kelas Sosial -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pilihan Kelas Pola Konsumsi Pangan</label>
+                        <select id="kelasSosial" onchange="ubahKelasSosial()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                            <option value="800000">Sangat Sederhana (Rp 800 Ribu/Bulan)</option>
+                            <option value="1800000" selected>Sederhana / Standar Lapangan (Rp 1.8 Juta/Bulan)</option>
+                            <option value="3000000">Berkecukupan (Rp 3 Juta/Bulan)</option>
+                            <option value="5000000">Mampu / Sejahtera (Rp 5 Juta/Bulan)</option>
+                            <option value="manual">Kustom Belanja Sendiri</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Belanja Pangan Pokok Rumah Tangga (Rp/Bulan)</label>
+                        <input type="number" id="biayaKonsumsi" value="1800000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- Ponsel Pintar & Internet -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Jumlah Ponsel Pintar (Smartphone)</label>
+                        <input type="number" id="jumlahHP" value="2" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Paket Data Internet per Ponsel (Rp/Bulan)</label>
+                        <input type="number" id="biayaHP" value="75000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- Meteran Listrik Berdasarkan Watt -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Jumlah Meteran Listrik Rumah</label>
+                        <input type="number" id="jumlahMeteran" value="1" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Daya Listrik per Meteran</label>
+                        <select id="dayaListrik" onchange="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                            <option value="50000">450 VA (Estimasi Rp 50.000/bln)</option>
+                            <option value="120000" selected>900 VA (Estimasi Rp 120.000/bln)</option>
+                            <option value="250000">1300 VA (Estimasi Rp 250.000/bln)</option>
+                            <option value="450000">2200 VA+ (Estimasi Rp 450.000/bln)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Variabel Non-Makanan (BBM, Rekreasi, Jajan) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Uang Jajan Anak (Rp/Hari/Anak)</label>
+                        <input type="number" id="jajanAnakHari" value="10000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                        <p class="text-[9px] text-slate-400 mt-1">Dikalikan jumlah anak sekolah x 25 hari aktif sekolah.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Konsumsi BBM & Transportasi (Rp/Minggu)</label>
+                        <input type="number" id="bbmMinggu" value="50000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                        <p class="text-[9px] text-slate-400 mt-1">Biaya bensin motor harian untuk mobilisasi ke kebun/pasar.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Sosial, Rekreasi & Kondangan (Rp/Bulan)</label>
+                        <input type="number" id="biayaSosialRekreasi" value="150000" min="0" oninput="kalkulasiEkonomi()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                        <p class="text-[9px] text-slate-400 mt-1">Sumbangan hajatan warga, hiburan, arisan desa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 1 Navigation Button -->
+            <div class="flex justify-end pt-4">
+                <button onclick="navigasiKeHalaman(2)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm py-3 px-8 rounded-xl shadow-md transition-all active:scale-95 flex items-center space-x-2">
+                    <span>Lanjut ke Rincian & Diagnosis</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- -->
+        <!-- HALAMAN 2: RINCIAN & DIAGNOSIS (SUMMARY & ANALYSIS) -->
+        <div id="halamanRincian" class="space-y-6 hidden">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- SISI KIRI HALAMAN 2: STATUS SURVIVAL & DIAGNOSIS GABUNGAN -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- KARTU UTAMA FINANSIAL -->
+                    <div id="panelWarna" class="bg-slate-900 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden transition-all duration-300">
+                        <div class="absolute right-0 top-0 translate-x-4 -translate-y-4 w-32 h-32 rounded-full opacity-10 bg-white"></div>
+                        
+                        <h3 class="text-xs font-bold tracking-wider text-emerald-400 uppercase mb-1">Sisa Anggaran Bulanan</h3>
+                        <div class="flex items-baseline space-x-1 mb-4">
+                            <span class="text-3xl font-black" id="hasilSisaBersih">Rp 0</span>
+                            <span class="text-xs text-slate-400">/ bulan</span>
+                        </div>
+
+                        <!-- BADGE DIAGNOSIS -->
+                        <div class="mb-5 flex gap-2 flex-wrap">
+                            <span id="badgeSurvival" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold gap-1 shadow-sm">
+                                Memroses...
+                            </span>
+                            <span id="badgeSosek" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold gap-1 shadow-sm bg-slate-800 text-slate-200 border border-slate-700">
+                                Sosek: -
+                            </span>
+                        </div>
+
+                        <!-- TOTALS LIST -->
+                        <div class="space-y-2 text-xs border-t border-slate-800 pt-4">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Pendapatan Sektor Utama Tahunan:</span>
+                                <span class="font-semibold text-slate-200" id="lblKotorTahunan">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Pendapatan Bersih Rumah Tangga (Tahunan):</span>
+                                <span class="font-semibold text-slate-200" id="lblBersihTahunan">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between border-t border-slate-800/50 pt-2 text-amber-300 font-semibold">
+                                <span>Total Belanja Bulanan:</span>
+                                <span class="font-bold text-slate-100" id="lblTotalPengeluaranBulan">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- SURVIVAL LOGIC TRIGGER -->
+                        <div id="survivalEngineBlock" class="mt-4 p-4 bg-amber-950/40 border border-amber-500/30 rounded-xl space-y-1.5 hidden">
+                            <div class="flex items-center space-x-2 text-amber-400 font-bold text-[10px] uppercase">
+                                <svg class="w-3.5 h-3.5 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Penyesuaian Logika Survival</span>
+                            </div>
+                            <p class="text-[10px] text-slate-300 leading-relaxed">
+                                Pengeluaran melampaui pendapatan formal. Pola bertahan hidup di lapangan menyelaraskan selisih ini secara kualitatif.
+                            </p>
+                            <div class="pt-1.5 border-t border-slate-800 text-xs flex justify-between items-center">
+                                <span class="text-slate-400">Pendapatan Riil Lapangan:</span>
+                                <span class="font-bold text-amber-400" id="lblPendapatanRiil">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KESIMPULAN DIAGNOSIS KOMPREHENSIF (Sintesis Faktor) -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
+                            <div class="p-1.5 bg-sky-50 text-sky-700 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Kesimpulan Diagnosis Terpadu</h4>
+                        </div>
+                        
+                        <div class="text-xs text-slate-600 leading-relaxed space-y-2" id="lblDiagnosisSintesis">
+                            <!-- Injeksi Teks Hasil Logika Multi-Faktor -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- -->
+                <!-- SISI KANAN HALAMAN 2: TABEL BREAKDOWN LINTAS WAKTU -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Rangkuman Biaya Terperinci</h4>
+                            <span class="text-[10px] bg-slate-100 px-2.5 py-1 rounded font-bold text-slate-500">Lintas Waktu</span>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500 font-bold">
+                                        <th class="pb-3 text-left font-bold uppercase">Jenis Belanja</th>
+                                        <th class="pb-3 text-right font-bold uppercase">Mingguan</th>
+                                        <th class="pb-3 text-right font-bold uppercase">Bulanan</th>
+                                        <th class="pb-3 text-right font-bold uppercase">Tahunan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                                    <!-- Kelompok Makan (Pangan Primer) Header -->
+                                    <tr class="bg-emerald-50 text-emerald-900 font-bold">
+                                        <td colspan="4" class="py-1 px-2 text-[10px] uppercase">Kelompok Makan (Pangan Primer)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">Pangan Primer (Belanja Pokok)</td>
+                                        <td class="py-3 text-right text-slate-500" id="makanMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="makanBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="makanTahun">Rp 0</td>
+                                    </tr>
+
+                                    <!-- Kelompok Non-Makan Header -->
+                                    <tr class="bg-blue-50 text-blue-900 font-bold">
+                                        <td colspan="4" class="py-1 px-2 text-[10px] uppercase">Kelompok Non-Makan</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">Sekolah Anak (Pendidikan)</td>
+                                        <td class="py-3 text-right text-slate-500" id="pendidikanMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="pendidikanBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="pendidikanTahun">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">Uang Jajan Sekolah Anak</td>
+                                        <td class="py-3 text-right text-slate-500" id="jajanMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="jajanBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="jajanTahun">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">Kuota Data HP (Internet)</td>
+                                        <td class="py-3 text-right text-slate-500" id="hpMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="hpBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="hpTahun">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">Utilitas Listrik</td>
+                                        <td class="py-3 text-right text-slate-500" id="listrikMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="listrikBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="listrikTahun">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">Rekreasi & Kegiatan Sosial</td>
+                                        <td class="py-3 text-right text-slate-500" id="sosialMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="sosialBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="sosialTahun">Rp 0</td>
+                                    </tr>
+
+                                    <!-- Kelompok Produksi Header -->
+                                    <tr class="bg-amber-50 text-amber-900 font-bold">
+                                        <td colspan="4" class="py-1 px-2 text-[10px] uppercase">Kelompok Produksi</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2 text-slate-900 font-semibold">BBM & Mobilisasi Harian</td>
+                                        <td class="py-3 text-right text-slate-500" id="bbmMingguSel">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-800" id="bbmBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-slate-500" id="bbmTahun">Rp 0</td>
+                                    </tr>
+
+                                    <!-- Grand Total -->
+                                    <tr class="border-t border-slate-200 font-bold bg-slate-50">
+                                        <td class="py-3 px-2 text-emerald-900 font-extrabold text-sm">TOTAL BELANJA</td>
+                                        <td class="py-3 text-right text-emerald-700 text-sm" id="totalMinggu">Rp 0</td>
+                                        <td class="py-3 text-right text-emerald-900 text-sm" id="totalBulan">Rp 0</td>
+                                        <td class="py-3 text-right text-emerald-700 text-sm" id="totalTahun">Rp 0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- -->
+                        <!-- ACTIONS AND BACK BUTTON -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
+                            <button onclick="navigasiKeHalaman(1)" class="bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 font-bold text-xs py-3 px-4 rounded-xl border border-slate-200 transition-all text-center flex items-center justify-center space-x-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                                <span>Kembali ke Input</span>
+                            </button>
+                            <button onclick="salinRingkasan()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white font-bold text-xs py-3 px-4 rounded-xl transition-all text-center shadow-md">
+                                Salin Ringkasan
+                            </button>
+                            <button onclick="ulangSemua()" class="bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 font-bold text-xs py-3 px-4 rounded-xl border border-rose-100 transition-all text-center">
+                                Reset Form
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- -->
+                    <!-- KOTAK BARU DI BAWAH RINCIAN TERPERINCI (RINCIAN TAMBAHAN) -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
+                            <div class="p-1.5 bg-indigo-50 text-indigo-700 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Rincian Tambahan & Indikator Kelompok</h4>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                            <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
+                                <span class="text-[10px] text-emerald-800 font-extrabold uppercase block">Kelompok Makan</span>
+                                <span class="text-xs font-bold text-slate-800 block mt-1" id="addMakanBulan">Rp 0</span>
+                                <span class="text-[10px] text-emerald-600 font-bold block mt-0.5" id="addMakanPersen">0%</span>
+                            </div>
+                            <div class="p-3 bg-blue-50 rounded-2xl border border-blue-100">
+                                <span class="text-[10px] text-blue-800 font-extrabold uppercase block">Kelompok Non-Makan</span>
+                                <span class="text-xs font-bold text-slate-800 block mt-1" id="addNonMakanBulan">Rp 0</span>
+                                <span class="text-[10px] text-blue-600 font-bold block mt-0.5" id="addNonMakanPersen">0%</span>
+                            </div>
+                            <div class="p-3 bg-amber-50 rounded-2xl border border-amber-100">
+                                <span class="text-[10px] text-amber-800 font-extrabold uppercase block">Kelompok Produksi</span>
+                                <span class="text-xs font-bold text-slate-800 block mt-1" id="addProduksiBulan">Rp 0</span>
+                                <span class="text-[10px] text-amber-600 font-bold block mt-0.5" id="addProduksiPersen">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
+                            <div class="flex justify-between">
+                                <span>Rata-rata Pengeluaran Harian Keluarga (Bulanan / 30 Hari):</span>
+                                <span class="font-bold text-slate-700" id="addRerataHarian">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Rerata Pengeluaran Bulanan Per Kapita (Per Jiwa):</span>
+                                <span class="font-bold text-slate-700" id="addRerataKapita">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50">
+        Pemberitahuan
+    </div>
+
+    <!-- -->
+    <!-- Script Kalkulator -->
+    <script>
+        // Preset produktivitas sektor pertanian (Hasil bersih / Hektar / Tahun)
+        const presetKomoditas = {
+            karet: 12000000,
+            padi: 15000000,
+            sawit: 24000000,
+            jagung: 12000000,
+            kopi: 18000000,
+            sayur: 20000000,
+            manual: 0
+        };
+
+        // Standard Biaya Bulanan Tingkat Sekolah Anak
+        const biayaSekolah = {
+            sd: 100000,
+            smp: 200000,
+            sma: 400000,
+            kuliah: 1000000
+        };
+
+        // Inisialisasi awal
+        window.onload = function() {
+            ubahKomoditas();
+            kalkulasiEkonomi();
+        };
+
+        // Handler Navigasi Dua Halaman
+        function navigasiKeHalaman(halaman) {
+            const page1 = document.getElementById('halamanInput');
+            const page2 = document.getElementById('halamanRincian');
+            const tab1 = document.getElementById('btnTab1');
+            const tab2 = document.getElementById('btnTab2');
+
+            // Selalu jalankan kalkulasi saat berpindah halaman
+            kalkulasiEkonomi();
+
+            if (halaman === 1) {
+                page1.classList.remove('hidden');
+                page2.classList.add('hidden');
+                tab1.classList.add('step-active');
+                tab1.classList.remove('border-transparent', 'text-slate-400');
+                tab2.classList.remove('step-active');
+                tab2.classList.add('border-transparent', 'text-slate-400');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (halaman === 2) {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+                tab2.classList.add('step-active');
+                tab2.classList.remove('border-transparent', 'text-slate-400');
+                tab1.classList.remove('step-active');
+                tab1.classList.add('border-transparent', 'text-slate-400');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        //        // Merubah komoditas & hasil preset (Mengakomodasi Ojek Solar dan Buruh secara dinamis)
+        function ubahKomoditas() {
+            const komoditas = document.getElementById('jenisKomoditas').value;
+            const containerPertanian = document.getElementById('containerPertanian');
+            const containerOjekSolar = document.getElementById('containerOjekSolar');
+            const containerBuruh = document.getElementById('containerBuruh');
+            const infoPreset = document.getElementById('infoPreset');
+
+            // Sembunyikan semua sub-kontainer input terlebih dahulu
+            containerPertanian.classList.add('hidden');
+            containerOjekSolar.classList.add('hidden');
+            containerBuruh.classList.add('hidden');
+
+            if (komoditas === 'ojek_solar') {
+                containerOjekSolar.classList.remove('hidden');
+                infoPreset.innerText = `* Profesi Ojek Solar di Desa Rantau Panjang dihitung dari intensitas trip mingguan dan tarif rata-rata harian hulu-hilir bensin/solar.`;
+            } else if (komoditas === 'buruh') {
+                containerBuruh.classList.remove('hidden');
+                infoPreset.innerText = `* Profesi Buruh dihitung berdasarkan jumlah hari aktif bulanan dan upah harian standar daerah setempat.`;
+            } else {
+                containerPertanian.classList.remove('hidden');
+                const inputHasil = document.getElementById('hasilSektorTani');
+                if (komoditas !== 'manual') {
+                    inputHasil.value = presetKomoditas[komoditas];
+                    inputHasil.disabled = false;
+                    infoPreset.innerText = `* Standar hasil bersih komoditas ${komoditas} di Desa Rantau Panjang diasumsikan rata-rata Rp ${new Intl.NumberFormat('id-ID').format(presetKomoditas[komoditas])} /Ha/Tahun.`;
+                } else {
+                    inputHasil.disabled = false;
+                    infoPreset.innerText = `* Silakan isi estimasi hasil bersih tahunan komoditas Anda secara mandiri.`;
+                }
+            }
+            kalkulasiEkonomi();
+        }
+
+        // Sinkronisasi kelas sosial konsumsi dengan kolom nominal konsumsi
+        function ubahKelasSosial() {
+            const kelas = document.getElementById('kelasSosial').value;
+            const inputKonsumsi = document.getElementById('biayaKonsumsi');
+
+            if (kelas !== 'manual') {
+                inputKonsumsi.value = kelas;
+                inputKonsumsi.disabled = true;
+            } else {
+                inputKonsumsi.disabled = false;
+            }
+            kalkulasiEkonomi();
+        }
+
+        // Helper format uang Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(angka));
+        }
+
+        //        // Engine Perhitungan Utama
+        function kalkulasiEkonomi() {
+            // PENDAPATAN SEKTOR UTAMA (Sesuai Komoditas atau Profesi Jasa)
+            const komoditas = document.getElementById('jenisKomoditas').value;
+            let pendapatanTaniBulan = 0;
+            let pendapatanTaniTahun = 0;
+
+            if (komoditas === 'ojek_solar') {
+                const ojekTrip = parseFloat(document.getElementById('ojekTrip').value) || 0;
+                const ojekTarif = parseFloat(document.getElementById('ojekTarif').value) || 0;
+                // Formula: Trip per minggu * tarif * rata-rata minggu dalam sebulan (4.33)
+                pendapatanTaniBulan = ojekTrip * ojekTarif * 4.33;
+                pendapatanTaniTahun = pendapatanTaniBulan * 12;
+            } else if (komoditas === 'buruh') {
+                const buruhHari = parseFloat(document.getElementById('buruhHari').value) || 0;
+                const buruhUpah = parseFloat(document.getElementById('buruhUpah').value) || 0;
+                // Formula: Hari kerja per bulan * upah kerja harian
+                pendapatanTaniBulan = buruhHari * buruhUpah;
+                pendapatanTaniTahun = pendapatanTaniBulan * 12;
+            } else {
+                // Untuk Kebun / Pertanian Tradisional
+                const luasLahan = parseFloat(document.getElementById('luasLahan').value) || 0;
+                const hasilTaniPerHa = parseFloat(document.getElementById('hasilSektorTani').value) || 0;
+                pendapatanTaniTahun = luasLahan * hasilTaniPerHa;
+                pendapatanTaniBulan = pendapatanTaniTahun / 12;
+            }
+
+            // PENDAPATAN NON-PERTANIAN (Gaji & Sampingan)
+            const gajiBulanan = parseFloat(document.getElementById('gajiBulanan').value) || 0;
+            const pendapatanLainTahun = parseFloat(document.getElementById('pendapatanLain').value) || 0;
+            const pendapatanLainBulan = pendapatanLainTahun / 12;
+
+            // Pasangan Kerja
+            const pasanganKerjaRadio = document.querySelector('input[name="pasanganKerja"]:checked');
+            const pendapatanPasanganBulan = pasanganKerjaRadio ? parseFloat(pasanganKerjaRadio.value) : 0;
+
+            // Total Pendapatan Terdata Komprehensif
+            const totalPendapatanBulan = pendapatanTaniBulan + gajiBulanan + pendapatanLainBulan + pendapatanPasanganBulan;
+            const totalPendapatanTahun = totalPendapatanBulan * 12;
+
+            // PENGELUARAN (MENENTUKAN RINCIAN LINTAS WAKTU)
+            // 1. Pangan Primer (Kelompok Makan)
+            const makanBulan = parseFloat(document.getElementById('biayaKonsumsi').value) || 0;
+            const makanMinggu = makanBulan / 4.33;
+            const makanTahun = makanBulan * 12;
+
+            // 2. Pendidikan Sekolah (Kelompok Non-Makan)
+            const sd = parseInt(document.getElementById('anakSD').value) || 0;
+            const smp = parseInt(document.getElementById('anakSMP').value) || 0;
+            const sma = parseInt(document.getElementById('anakSMA').value) || 0;
+            const kuliah = parseInt(document.getElementById('anakKuliah').value) || 0;
+            const totalAnakSekolah = sd + smp + sma + kuliah;
+            
+            const pendidikanBulan = (sd * biayaSekolah.sd) + (smp * biayaSekolah.smp) + (sma * biayaSekolah.sma) + (kuliah * biayaSekolah.kuliah);
+            const pendidikanMinggu = pendidikanBulan / 4.33;
+            const pendidikanTahun = pendidikanBulan * 12;
+
+            // 3. Uang Jajan Anak (Kelompok Non-Makan)
+            const jajanPerHariPerAnak = parseFloat(document.getElementById('jajanAnakHari').value) || 0;
+            const jajanBulan = totalAnakSekolah * jajanPerHariPerAnak * 25;
+            const jajanMinggu = jajanBulan / 4.33;
+            const jajanTahun = jajanBulan * 12;
+
+            // 4. Ponsel Pintar & Internet (Kelompok Non-Makan)
+            const jumlahHP = parseInt(document.getElementById('jumlahHP').value) || 0;
+            const biayaHP = parseFloat(document.getElementById('biayaHP').value) || 0;
+            const hpBulan = jumlahHP * biayaHP;
+            const hpMinggu = hpBulan / 4.33;
+            const hpTahun = hpBulan * 12;
+
+            // 5. Utilitas Listrik (Kelompok Non-Makan)
+            const jumlahMeteran = parseInt(document.getElementById('jumlahMeteran').value) || 0;
+            const tarifDayaListrik = parseFloat(document.getElementById('dayaListrik').value) || 0;
+            const listrikBulan = jumlahMeteran * tarifDayaListrik;
+            const listrikMinggu = listrikBulan / 4.33;
+            const listrikTahun = listrikBulan * 12;
+
+            // 6. BBM & Mobilisasi (Kelompok Produksi)
+            const bbmMinggu = parseFloat(document.getElementById('bbmMinggu').value) || 0;
+            const bbmBulan = bbmMinggu * 4.33;
+            const bbmTahun = bbmBulan * 12;
+
+            // 7. Sosial Rekreasi & Kondangan (Kelompok Non-Makan)
+            const sosialBulan = parseFloat(document.getElementById('biayaSosialRekreasi').value) || 0;
+            const sosialMinggu = sosialBulan / 4.33;
+            const sosialTahun = sosialBulan * 12;
+
+            // TOTALS COMBINATION
+            const totalBelanjaMinggu = makanMinggu + pendidikanMinggu + jajanMinggu + hpMinggu + listrikMinggu + bbmMinggu + sosialMinggu;
+            const totalBelanjaBulan = makanBulan + pendidikanBulan + jajanBulan + hpBulan + listrikBulan + bbmBulan + sosialBulan;
+            const totalBelanjaTahun = makanTahun + pendidikanTahun + jajanTahun + hpTahun + listrikTahun + bbmTahun + sosialTahun;
+
+            // KESEIMBANGAN FINANSIAL
+            const sisaFinansialBulan = totalPendapatanBulan - totalBelanjaBulan;
+            const sisaFinansialTahun = totalPendapatanTahun - totalBelanjaTahun;
+
+            // ELEMEN-ELEMEN DOM UNTUK DIAGNOSA
+            const panelWarna = document.getElementById('panelWarna');
+            const lblSisaBersih = document.getElementById('hasilSisaBersih');
+            const badgeSurvival = document.getElementById('badgeSurvival');
+            const badgeSosek = document.getElementById('badgeSosek');
+            const survivalBlock = document.getElementById('survivalEngineBlock');
+            const lblPendapatanRiil = document.getElementById('lblPendapatanRiil');
+
+            // UPDATE TABEL LINTAS WAKTU
+            document.getElementById('makanMinggu').innerText = formatRupiah(makanMinggu);
+            document.getElementById('makanBulan').innerText = formatRupiah(makanBulan);
+            document.getElementById('makanTahun').innerText = formatRupiah(makanTahun);
+
+            document.getElementById('pendidikanMinggu').innerText = formatRupiah(pendidikanMinggu);
+            document.getElementById('pendidikanBulan').innerText = formatRupiah(pendidikanBulan);
+            document.getElementById('pendidikanTahun').innerText = formatRupiah(pendidikanTahun);
+
+            document.getElementById('jajanMinggu').innerText = formatRupiah(jajanMinggu);
+            document.getElementById('jajanBulan').innerText = formatRupiah(jajanBulan);
+            document.getElementById('jajanTahun').innerText = formatRupiah(jajanTahun);
+
+            document.getElementById('hpMinggu').innerText = formatRupiah(hpMinggu);
+            document.getElementById('hpBulan').innerText = formatRupiah(hpBulan);
+            document.getElementById('hpTahun').innerText = formatRupiah(hpTahun);
+
+            document.getElementById('listrikMinggu').innerText = formatRupiah(listrikMinggu);
+            document.getElementById('listrikBulan').innerText = formatRupiah(listrikBulan);
+            document.getElementById('listrikTahun').innerText = formatRupiah(listrikTahun);
+
+            document.getElementById('bbmMingguSel').innerText = formatRupiah(bbmMinggu);
+            document.getElementById('bbmBulan').innerText = formatRupiah(bbmBulan);
+            document.getElementById('bbmTahun').innerText = formatRupiah(bbmTahun);
+
+            document.getElementById('sosialMinggu').innerText = formatRupiah(sosialMinggu);
+            document.getElementById('sosialBulan').innerText = formatRupiah(sosialBulan);
+            document.getElementById('sosialTahun').innerText = formatRupiah(sosialTahun);
+
+            document.getElementById('totalMinggu').innerText = formatRupiah(totalBelanjaMinggu);
+            document.getElementById('totalBulan').innerText = formatRupiah(totalBelanjaBulan);
+            document.getElementById('totalTahun').innerText = formatRupiah(totalBelanjaTahun);
+
+            document.getElementById('lblKotorTahunan').innerText = formatRupiah(totalPendapatanTahun);
+            document.getElementById('lblTotalPengeluaranBulan').innerText = formatRupiah(totalBelanjaBulan);
+
+            //            // CALCULATE TOTALS PER GROUP FOR THE NEW BOX
+            const totalMakanGroup = makanBulan;
+            const totalNonMakanGroup = pendidikanBulan + jajanBulan + hpBulan + listrikBulan + sosialBulan;
+            const totalProduksiGroup = bbmBulan;
+            const grandTotalBelanja = totalBelanjaBulan || 1; // avoid division by zero
+
+            const makanPersen = (totalMakanGroup / grandTotalBelanja) * 100;
+            const nonMakanPersen = (totalNonMakanGroup / grandTotalBelanja) * 100;
+            const produksiPersen = (totalProduksiGroup / grandTotalBelanja) * 100;
+
+            document.getElementById('addMakanBulan').innerText = formatRupiah(totalMakanGroup);
+            document.getElementById('addMakanPersen').innerText = makanPersen.toFixed(1) + '%';
+
+            document.getElementById('addNonMakanBulan').innerText = formatRupiah(totalNonMakanGroup);
+            document.getElementById('addNonMakanPersen').innerText = nonMakanPersen.toFixed(1) + '%';
+
+            document.getElementById('addProduksiBulan').innerText = formatRupiah(totalProduksiGroup);
+            document.getElementById('addProduksiPersen').innerText = produksiPersen.toFixed(1) + '%';
+
+            // Rata-rata Pengeluaran Harian Keluarga (Bulanan / 30 Hari)
+            document.getElementById('addRerataHarian').innerText = formatRupiah(totalBelanjaBulan / 30);
+
+            // KLASIFIKASI KATEGORI KESEJAHTERAAN (SOSEK) BERDASARKAN RENTANG BARU
+            const jumlahKeluarga = parseInt(document.getElementById('jumlahKeluarga').value) || 1;
+            const pengeluaranPerKapita = totalBelanjaBulan / (jumlahKeluarga > 0 ? jumlahKeluarga : 1);
+
+            document.getElementById('addRerataKapita').innerText = formatRupiah(pengeluaranPerKapita);
+
+            let kategoriSosek = "Menengah";
+            let warnaBadgeSosek = "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+
+            if (pengeluaranPerKapita < 600000) {
+                kategoriSosek = "Miskin";
+                warnaBadgeSosek = "bg-rose-500/20 text-rose-300 border border-rose-500/30";
+            } else if (pengeluaranPerKapita >= 600000 && pengeluaranPerKapita < 1000000) {
+                kategoriSosek = "Menengah Bawah";
+                warnaBadgeSosek = "bg-orange-500/20 text-orange-300 border border-orange-500/30";
+            } else if (pengeluaranPerKapita >= 1000000 && pengeluaranPerKapita < 1200000) {
+                kategoriSosek = "Menengah";
+                warnaBadgeSosek = "bg-sky-500/20 text-sky-300 border border-sky-500/30";
+            } else if (pengeluaranPerKapita >= 1200000 && pengeluaranPerKapita < 3000000) {
+                kategoriSosek = "Menengah Atas";
+                warnaBadgeSosek = "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30";
+            } else {
+                kategoriSosek = "Kaya";
+                warnaBadgeSosek = "bg-amber-500/20 text-amber-300 border border-amber-500/30";
+            }
+
+            badgeSosek.className = `inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold gap-1 shadow-sm ${warnaBadgeSosek}`;
+            badgeSosek.innerText = `Sosek: ${kategoriSosek} (${formatRupiah(pengeluaranPerKapita)}/Kapita)`;
+
+            if (sisaFinansialBulan < 0) {
+                lblSisaBersih.innerText = formatRupiah(0);
+                document.getElementById('lblBersihTahunan').innerText = formatRupiah(0);
+
+                panelWarna.className = "bg-slate-900 border-l-4 border-amber-500 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden transition-all duration-300";
+                
+                badgeSurvival.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30";
+                badgeSurvival.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    Survival Mode (Defisit Formal)
+                `;
+
+                survivalBlock.classList.remove('hidden');
+                lblPendapatanRiil.innerText = formatRupiah(totalBelanjaBulan);
+            } else {
+                lblSisaBersih.innerText = formatRupiah(sisaFinansialBulan);
+                document.getElementById('lblBersihTahunan').innerText = formatRupiah(sisaFinansialTahun);
+
+                panelWarna.className = "bg-slate-900 border-l-4 border-emerald-500 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden transition-all duration-300";
+                
+                badgeSurvival.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                badgeSurvival.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Ekonomi Surplus (Mandiri)
+                `;
+
+                survivalBlock.classList.add('hidden');
+            }
+
+            //            // SINTESIS ANALISIS MULTI-FAKTOR (KESIMPULAN GENERATOR)
+            const rasioKepadatanLahan = luasLahan / jumlahKeluarga; // Ha per jiwa
+            const rasioInternet = jumlahHP / jumlahKeluarga; // Rasio HP terhadap jiwa
+            const rasioNonMakan = (totalBelanjaBulan - makanBulan) / totalBelanjaBulan; // Persentase biaya sekunder/tersier
+
+            let teksDiagnosis = "";
+
+            // 1. Evaluasi Land-to-Family Ratio (Ketahanan Pangan Pertanian) atau Sektor Utama Jasa
+            teksDiagnosis += `<p class="mb-2"><strong>Ketahanan Sumber Daya:</strong> `;
+            if (komoditas === 'ojek_solar' || komoditas === 'buruh') {
+                const namaProfesiStr = komoditas === 'ojek_solar' ? 'Ojek Solar' : 'Buruh Harian';
+                teksDiagnosis += `Responden mengandalkan jasa aktif harian <strong>${namaProfesiStr}</strong> sebagai sektor utama produksi keluarga di Desa Rantau Panjang. Tingkat likuiditas uang tunai harian/mingguan terpantau sangat baik dibanding sektor kebun musiman, namun rentan terhadap fluktuasi bahan bakar dan ketersediaan lapangan kerja lapangan.</p>`;
+            } else {
+                if (luasLahan === 0) {
+                    teksDiagnosis += `Responden tidak menguasai lahan tani langsung di Desa Rantau Panjang. Ketergantungan ekonomi mutlak bertumpu pada upah non-pertanian, yang secara kualitatif meningkatkan sensitivitas terhadap harga pangan pasar.</p>`;
+                } else if (rasioKepadatanLahan < 0.25) {
+                    teksDiagnosis += `Kepemilikan lahan sangat sempit dibanding anggota keluarga (hanya <strong>${rasioKepadatanLahan.toFixed(2)} Ha/kapita</strong>) terfragmentasi dalam <strong>${jumlahLahan} petak</strong>. Hal ini membatasi kapasitas akumulasi kekayaan berbasis karet dan memaksa pencarian upah eksternal.</p>`;
+                } else {
+                    teksDiagnosis += `Penguasaan lahan memadai (<strong>${rasioKepadatanLahan.toFixed(2)} Ha/kapita</strong>) tersebar di <strong>${jumlahLahan} bidang</strong>. Lahan ini berfungsi sebagai jangkar ketahanan ekonomi primer yang kuat bagi seluruh anggota keluarga.</p>`;
+                }
+            }
+
+            // 2. Evaluasi Beban Energi & Utilitas Listrik
+            const bebanListrikPersen = (listrikBulan / totalBelanjaBulan) * 100;
+            teksDiagnosis += `<p class="mb-2"><strong>Efisiensi Utilitas:</strong> Belanja listrik menyerap <strong>${bebanListrikPersen.toFixed(1)}%</strong> dari total pengeluaran bulanan. `;
+            if (jumlahMeteran > 1) {
+                teksDiagnosis += `Struktur meteran ganda (${jumlahMeteran} meteran) memperlihatkan adanya beban ganda beban tetap dasar tarif, yang sebaiknya dievaluasi untuk memangkas pengeluaran non-makan.</p>`;
+            } else {
+                teksDiagnosis += `Distribusi satu meteran tergolong efisien untuk ukuran keluarga berisi ${jumlahKeluarga} jiwa.</p>`;
+            }
+
+            // 3. Evaluasi Penetrasi Internet & Gaya Hidup Modern
+            teksDiagnosis += `<p class="mb-2"><strong>Konektivitas Digital:</strong> Rasio kepemilikan smartphone mencapai <strong>${(rasioInternet * 100).toFixed(0)}%</strong>. `;
+            if (rasioInternet > 0.75) {
+                teksDiagnosis += `Digitalisasi keluarga sangat tinggi. Hal ini menuntut pengeluaran paket internet yang konstan dan rentan mereduksi prioritas alokasi pangan primer rumah tangga.</p>`;
+            } else if (rasioInternet > 0 && rasioInternet <= 0.5) {
+                teksDiagnosis += `Kebutuhan digital dikelola secara terbatas demi mengutamakan stabilitas kebutuhan pokok lainnya.</p>`;
+            } else {
+                teksDiagnosis += `Keluarga minim ketergantungan gawai pintar, menciptakan pola hidup analog-pedesaan konvensional.</p>`;
+            }
+
+            // 4. Struktur Elastisitas Konsumsi (Engel's Law)
+            teksDiagnosis += `<p class="mb-2"><strong>Struktur Elastisitas (Engel):</strong> Proporsi pengeluaran non-makan rumah tangga berada pada angka <strong>${(rasioNonMakan * 100).toFixed(0)}%</strong>. `;
+            if (rasioNonMakan > 0.5) {
+                teksDiagnosis += `Keluarga ini memiliki tingkat kelenturan ekonomi yang sangat baik karena mampu menyisihkan sebagian besar anggaran untuk kenyamanan sekunder (BBM, jajan, utilitas, sekolah).</p>`;
+            } else {
+                teksDiagnosis += `Sebagian besar anggaran terperangkap untuk pemenuhan energi kalori makanan. Rumah tangga tergolong rentan terhadap inflasi barang pokok.</p>`;
+            }
+
+            // 5. Kesimpulan Gabungan & Rekomendasi Lapangan
+            teksDiagnosis += `<p class="mt-3 pt-2 border-t border-slate-100 font-semibold text-emerald-800">Rekomendasi Diagnosis Lapangan:</p>`;
+            if (sisaFinansialBulan < 0) {
+                teksDiagnosis += `<p class="text-amber-800 font-medium">Intervensi jaminan sosial dan pendampingan diversifikasi tanaman karet sangat direkomendasikan untuk menstabilkan defisit anggaran keluarga.</p>`;
+            } else {
+                teksDiagnosis += `<p class="text-emerald-800 font-medium">Keluarga ini memiliki kapasitas finansial mandiri untuk diarahkan pada skema tabungan pendidikan berjangka atau optimalisasi investasi pemupukan lahan karet.</p>`;
+            }
+
+            document.getElementById('lblDiagnosisSintesis').innerHTML = teksDiagnosis;
+        }
+
+        //        // Fungsi Reset Form Ke Default Rantau Panjang
+        function ulangSemua() {
+            document.getElementById('lokasiSurvei').value = "Desa Rantau Panjang";
+            document.getElementById('jumlahLahan').value = "2";
+            document.getElementById('luasLahan').value = "1.5";
+            document.getElementById('jenisKomoditas').value = "karet";
+            document.getElementById('hasilSektorTani').value = "12000000";
+            document.getElementById('gajiBulanan').value = "1500000";
+            document.getElementById('pendapatanLain').value = "1000000";
+            document.getElementById('ojekTrip').value = "6";
+            document.getElementById('ojekTarif').value = "150000";
+            document.getElementById('buruhHari').value = "25";
+            document.getElementById('buruhUpah').value = "150000";
+            document.getElementById('jumlahKeluarga').value = "4";
+            document.querySelector('input[name="pasanganKerja"][value="0"]').checked = true;
+            document.getElementById('anakSD').value = "1";
+            document.getElementById('anakSMP').value = "1";
+            document.getElementById('anakSMA').value = "0";
+            document.getElementById('anakKuliah').value = "0";
+            document.getElementById('kelasSosial').value = "1800000";
+            document.getElementById('biayaKonsumsi').value = "1800000";
+            document.getElementById('biayaKonsumsi').disabled = true;
+            document.getElementById('jumlahHP').value = "2";
+            document.getElementById('biayaHP').value = "75000";
+            document.getElementById('jumlahMeteran').value = "1";
+            document.getElementById('dayaListrik').value = "120000";
+            document.getElementById('jajanAnakHari').value = "10000";
+            document.getElementById('bbmMinggu').value = "50000";
+            document.getElementById('biayaSosialRekreasi').value = "150000";
+
+            ubahKomoditas();
+            kalkulasiEkonomi();
+            navigasiKeHalaman(1);
+            tampilkanToast("Kalkulator diatur kembali!");
+        }
+
+        // Menyalin hasil diagnosis kualitatif ke clipboard
+        function salinRingkasan() {
+            const lokasi = document.getElementById('lokasiSurvei').value;
+            const kotorTahun = document.getElementById('lblKotorTahunan').innerText;
+            const pengeluaranBulan = document.getElementById('lblTotalPengeluaranBulan').innerText;
+            const statusStr = document.getElementById('badgeSurvival').innerText.trim();
+            const sosekCat = document.getElementById('badgeSosek').innerText.trim();
+
+            const teks = `=== HASIL RINGKAS SURVEI KOMPREHENSIF DESA RANTAU PANJANG ===\nLokasi: ${lokasi}\n${sosekCat}\nPendapatan Sektor Utama: ${kotorTahun}\nPengeluaran Bulanan: ${pengeluaranBulan}\nStatus Keseimbangan: ${statusStr}\n============================================================`;
+
+            const tempInput = document.createElement("textarea");
+            tempInput.value = teks;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            tampilkanToast("Hasil ringkasan disalin ke papan klip!");
+        }
+
+        // Toast Notification System
+        function tampilkanToast(pesan) {
+            const toast = document.getElementById('toast');
+            toast.innerText = pesan;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
